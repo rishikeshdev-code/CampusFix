@@ -25,6 +25,34 @@ dotenv.config();
 const app = express();
 
 
+// ================= MONGODB =================
+
+const PORT =
+    process.env.PORT || 5000;
+
+const MONGO_URI =
+    process.env.MONGO_URI;
+
+
+let isConnected = false;
+
+async function connectDB() {
+    if (isConnected) return;
+    if (!MONGO_URI) {
+        throw new Error("MONGO_URI is missing from .env");
+    }
+    await mongoose.connect(MONGO_URI);
+    isConnected = true;
+    console.log("MongoDB connected successfully.");
+}
+
+// Reset isConnected flag if mongoose disconnects unexpectedly
+mongoose.connection.on("disconnected", () => {
+    isConnected = false;
+    console.warn("MongoDB disconnected. Will reconnect on next request.");
+});
+
+
 // ================= MIDDLEWARE =================
 
 app.use(cors());
@@ -42,6 +70,24 @@ const publicPath =
     path.join(__dirname, "..", "public");
 
 app.use(express.static(publicPath));
+
+
+// ================= DB RECONNECT MIDDLEWARE =================
+
+// Ensures DB is connected before handling any API request.
+// This is important when the DB drops and reconnects automatically.
+app.use("/api", async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (err) {
+        console.error("Database connection error:", err.message);
+        res.status(500).json({
+            success: false,
+            message: "Database connection failed."
+        });
+    }
+});
 
 
 // ================= API ROUTES =================
@@ -118,39 +164,7 @@ app.use((error, req, res, next) => {
 });
 
 
-// ================= MONGODB =================
-
-const PORT =
-    process.env.PORT || 5000;
-
-const MONGO_URI =
-    process.env.MONGO_URI;
-
-
-let isConnected = false;
-
-async function connectDB() {
-    if (isConnected) return;
-    if (!MONGO_URI) {
-        throw new Error("MONGO_URI is missing from .env");
-    }
-    await mongoose.connect(MONGO_URI);
-    isConnected = true;
-    console.log("MongoDB connected successfully.");
-}
-
-app.use(async (req, res, next) => {
-    try {
-        await connectDB();
-        next();
-    } catch (err) {
-        console.error("Database connection error:", err.message);
-        res.status(500).json({
-            success: false,
-            message: "Database connection failed."
-        });
-    }
-});
+// ================= START SERVER =================
 
 async function startServer() {
     try {

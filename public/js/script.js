@@ -300,12 +300,9 @@ function setupComplaintForm() {
     }
 
     const title = document.getElementById("title").value.trim();
-    const category =
-      document.getElementById("category").value;
-    const description =
-      document.getElementById("description").value.trim();
-    const prioritySelect =
-      document.getElementById("priority");
+    const category = document.getElementById("category").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const prioritySelect = document.getElementById("priority");
 
     const priorityInput =
       document.querySelector(
@@ -315,6 +312,39 @@ function setupComplaintForm() {
     const priority = prioritySelect
       ? prioritySelect.value
       : (priorityInput ? priorityInput.value : "medium");
+
+    // ── Client-side validation ──
+    // Catch missing fields early so the user gets a clear message.
+
+    if (!title) {
+      showMessage(
+        "formMessage",
+        "Please enter a complaint title.",
+        "error"
+      );
+      document.getElementById("title").focus();
+      return;
+    }
+
+    if (!category) {
+      showMessage(
+        "formMessage",
+        "Please select a category for your complaint.",
+        "error"
+      );
+      document.getElementById("category").focus();
+      return;
+    }
+
+    if (!description) {
+      showMessage(
+        "formMessage",
+        "Please describe the problem in the description field.",
+        "error"
+      );
+      document.getElementById("description").focus();
+      return;
+    }
 
     try {
       const data = await apiRequest(
@@ -333,7 +363,7 @@ function setupComplaintForm() {
 
       showMessage(
         "formMessage",
-        `Complaint submitted successfully. ID: ${data.complaint.complaintId}`,
+        `Complaint submitted! Your ID: ${data.complaint.complaintId}`,
         "success"
       );
 
@@ -347,6 +377,7 @@ function setupComplaintForm() {
     }
   });
 }
+
 
 /* ---------------- TRACK COMPLAINT ---------------- */
 
