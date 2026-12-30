@@ -1,13 +1,17 @@
 <div align="center">
 
+<img src="./docs/social-preview.png" width="100%" alt="CampusFix Banner" />
+
+<br/><br/>
+
 # 🛠️ CampusFix
 
 **Campus Complaint & Real-Time Issue Tracking System**
 
 [![Live Frontend](https://img.shields.io/badge/Frontend-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://campus-fix-flax.vercel.app/)
 [![Live Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://campusfix-backend-figy.onrender.com/)
-[![Node.js](https://img.shields.io/badge/Node.js-Express_5-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![CI](https://img.shields.io/github/actions/workflow/status/rishikeshdev-code/CampusFix/ci.yml?style=for-the-badge&label=CI)](https://github.com/rishikeshdev-code/CampusFix/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-38BDF8?style=for-the-badge)](./LICENSE)
 
 </div>
 
@@ -32,7 +36,7 @@
 
 ---
 
-## 🧰 Tech Stack
+## 🧰 Tech Stack & Architecture
 
 | Layer | Technologies |
 | :--- | :--- |
@@ -40,6 +44,26 @@
 | **Auth & Security** | JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, CORS |
 | **Notifications** | Resend Email API |
 | **Deployment** | Vercel (Frontend), Render (Backend API) |
+
+```text
+CampusFix/
+├── public/           # Frontend static UI & client assets
+├── server/           # Express 5 API, auth middleware, MongoDB models & Resend alerts
+├── docs/             # Project banner & documentation assets
+├── package.json
+└── vercel.json       # Vercel deployment configuration
+```
+
+---
+
+## ⚙️ Environment Variables
+
+| Variable | Description | Required |
+| :--- | :--- | :---: |
+| `PORT` | Express server port (default `5000`) | No |
+| `MONGO_URI` | MongoDB connection string | Yes |
+| `JWT_SECRET` | Secret key for signing 7-day JWT tokens | Yes |
+| `RESEND_API_KEY` | API key for automated status emails | Yes |
 
 ---
 
@@ -53,11 +77,7 @@ cd CampusFix
 # 2. Install dependencies
 npm install
 
-# 3. Configure environment variables (.env)
-# PORT=5000
-# MONGO_URI=your_mongodb_connection_string
-# JWT_SECRET=your_jwt_secret
-# RESEND_API_KEY=your_resend_api_key
+# 3. Create .env with MONGO_URI, JWT_SECRET, RESEND_API_KEY
 
 # 4. Start the server
 npm start
@@ -65,9 +85,12 @@ npm start
 
 ---
 
-## 📄 License & Support
+## 🤝 Contributing, Security & License
 
-Licensed under the **MIT License**.  
+- Read [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on submitting issues and pull requests.
+- See [SECURITY.md](./SECURITY.md) for reporting vulnerabilities responsibly.
+- Covered by our [Code of Conduct](./CODE_OF_CONDUCT.md) and licensed under the [MIT License](./LICENSE).
+
 ⭐ **If you found CampusFix helpful, consider giving this repo a star!**
 
 ## 👤 Author
